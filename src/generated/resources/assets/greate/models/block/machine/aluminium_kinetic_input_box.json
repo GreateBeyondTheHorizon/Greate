@@ -1,6 +1,5 @@
 {
   "parent": "minecraft:block/block",
-  "render_type": "minecraft:cutout_mipped",
   "dynamic_renders": [
     {
       "type": "greate:kinetic_box_shaft"
