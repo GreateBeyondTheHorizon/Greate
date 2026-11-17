@@ -27,8 +27,7 @@ import electrolyte.greate.GreateValues;
 import electrolyte.greate.compat.gtceu.api.machine.WorkableStressElectricMultiblockMachine;
 import electrolyte.greate.compat.gtceu.capability.recipe.StressRecipeCapability;
 import electrolyte.greate.compat.gtceu.machine.kinetic.multiblock.part.GreatePartAbility;
-import electrolyte.greate.compat.gtceu.material.GreateMaterialFlags;
-import electrolyte.greate.compat.gtceu.material.GreatePropertyKeys;
+import electrolyte.greate.compat.gtceu.material.*;
 import electrolyte.greate.content.processing.recipe.TieredProcessingRecipe;
 import electrolyte.greate.content.processing.recipe.TieredProcessingRecipeBuilder;
 import electrolyte.greate.content.processing.recipe.TieredProcessingRecipeBuilder.TieredProcessingRecipeFactory;
@@ -81,6 +80,10 @@ public class KubeJSGreatePlugin extends KubeJSPlugin {
         event.add("StressRecipeCapability", StressRecipeCapability.class);
         event.add("GreatePartAbility", GreatePartAbility.class);
         event.add("WorkableStressElectricMultiblockMachine", WorkableStressElectricMultiblockMachine.class);
+        event.add("BeltProperty", BeltProperty.class);
+        event.add("ChainConveyorProperty", ChainConveyorProperty.class);
+        event.add("CogwheelProperty", CogwheelProperty.class);
+        event.add("KineticProperty", KineticProperty.class);
     }
 
     @Override

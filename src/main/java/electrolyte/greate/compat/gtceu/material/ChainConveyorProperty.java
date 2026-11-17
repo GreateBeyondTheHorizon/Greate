@@ -1,8 +1,7 @@
-package electrolyte.greate.content.gtceu.material;
+package electrolyte.greate.compat.gtceu.material;
 
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.IMaterialProperty;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.MaterialProperties;
-import electrolyte.greate.compat.gtceu.material.GreatePropertyKeys;
 
 public class ChainConveyorProperty implements IMaterialProperty {
 

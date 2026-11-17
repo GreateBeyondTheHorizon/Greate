@@ -5,11 +5,7 @@ import com.gregtechceu.gtceu.api.data.chemical.material.stack.MaterialStack;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import electrolyte.greate.Greate;
-import electrolyte.greate.compat.gtceu.material.BeltProperty;
-import electrolyte.greate.compat.gtceu.material.CogwheelProperty;
-import electrolyte.greate.compat.gtceu.material.GreatePropertyKeys;
-import electrolyte.greate.compat.gtceu.material.KineticProperty;
-import electrolyte.greate.content.gtceu.material.*;
+import electrolyte.greate.compat.gtceu.material.*;
 
 import java.util.List;
 
