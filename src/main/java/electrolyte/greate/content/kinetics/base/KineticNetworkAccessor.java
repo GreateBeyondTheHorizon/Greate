@@ -4,5 +4,5 @@ import net.createmod.catnip.data.Pair;
 
 public interface KineticNetworkAccessor {
 
-    Pair<Integer, Integer> greate_getNetworkInfo();
+    Pair<Integer, Integer> greate$getNetworkInfo();
 }

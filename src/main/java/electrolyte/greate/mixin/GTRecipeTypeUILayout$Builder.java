@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "com/gregtechceu/gtceu/api/recipe/gui/GTRecipeTypeUILayout$Builder")
 public abstract class GTRecipeTypeUILayout$Builder {
 
-    @Shadow
+    @Shadow(remap = false)
     protected abstract CapabilityUIInfo getCapInfo(RecipeCapability<?> cap);
 
     @Inject(method = "<init>", at = @At(value = "RETURN"), remap = false)

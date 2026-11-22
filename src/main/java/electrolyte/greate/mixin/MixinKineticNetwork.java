@@ -20,58 +20,58 @@ import java.util.Map;
 @Mixin(KineticNetwork.class)
 public abstract class MixinKineticNetwork implements KineticNetworkAccessor {
 
-    @Shadow public Map<KineticBlockEntity, Float> members;
-    @Shadow public Long id;
+    @Shadow(remap = false) public Map<KineticBlockEntity, Float> members;
+    @Shadow(remap = false) public Long id;
 
-    @Shadow
+    @Shadow(remap = false)
     public abstract void sync();
 
-    @Unique private final Pair<Integer, Integer> greate_networkInformation = Pair.of(0,0); //first = regular WW, second = large WW
+    @Unique private final Pair<Integer, Integer> greate$networkInformation = Pair.of(0,0); //first = regular WW, second = large WW
 
     @Inject(method = "updateFromNetwork", at = @At("HEAD"), remap = false)
-    private void greate_updateFromNetwork(CallbackInfo ci, @Local(name = "be") KineticBlockEntity be) {
-        ((KineticBlockEntityAccessor) be).greate_setWaterWheelCount(greate_networkInformation.getFirst());
-        ((KineticBlockEntityAccessor) be).greate_setLargeWaterWheelCount(greate_networkInformation.getSecond());
+    private void greate$updateFromNetwork(CallbackInfo ci, @Local(name = "be") KineticBlockEntity be) {
+        ((KineticBlockEntityAccessor) be).greate$setWaterWheelCount(greate$networkInformation.getFirst());
+        ((KineticBlockEntityAccessor) be).greate$setLargeWaterWheelCount(greate$networkInformation.getSecond());
     }
 
     @Inject(method = "add", at = @At("HEAD"), remap = false)
-    private void greate_add(KineticBlockEntity be, CallbackInfo ci) {
+    private void greate$add(KineticBlockEntity be, CallbackInfo ci) {
         if(members.containsKey(be)) return;
         if(be instanceof LargeWaterWheelBlockEntity) {
-            greate_networkInformation.setSecond(greate_networkInformation.getSecond() + 1);
+            greate$networkInformation.setSecond(greate$networkInformation.getSecond() + 1);
             sync();
         } else if(be instanceof WaterWheelBlockEntity) {
-            greate_networkInformation.setFirst(greate_networkInformation.getFirst() + 1);
+            greate$networkInformation.setFirst(greate$networkInformation.getFirst() + 1);
             sync();
         }
     }
 
     @Inject(method = "addSilently", at = @At("HEAD"), remap = false)
-    private void greate_addSilently(KineticBlockEntity be, float lastCapacity, float lastStress, CallbackInfo ci) {
+    private void greate$addSilently(KineticBlockEntity be, float lastCapacity, float lastStress, CallbackInfo ci) {
         if(members.containsKey(be)) return;
         if(be instanceof LargeWaterWheelBlockEntity) {
-            greate_networkInformation.setSecond(greate_networkInformation.getSecond() + 1);
+            greate$networkInformation.setSecond(greate$networkInformation.getSecond() + 1);
             sync();
         } else if(be instanceof WaterWheelBlockEntity) {
-            greate_networkInformation.setFirst(greate_networkInformation.getFirst() + 1);
+            greate$networkInformation.setFirst(greate$networkInformation.getFirst() + 1);
             sync();
         }
     }
 
     @Inject(method = "remove", at = @At("HEAD"), remap = false)
-    private void greate_remove(KineticBlockEntity be, CallbackInfo ci) {
+    private void greate$remove(KineticBlockEntity be, CallbackInfo ci) {
         if(!members.containsKey(be)) return;
         if(be instanceof LargeWaterWheelBlockEntity) {
-            greate_networkInformation.setSecond(greate_networkInformation.getSecond() - 1);
+            greate$networkInformation.setSecond(greate$networkInformation.getSecond() - 1);
             sync();
         } else if(be instanceof WaterWheelBlockEntity) {
-            greate_networkInformation.setFirst(greate_networkInformation.getFirst() - 1);
+            greate$networkInformation.setFirst(greate$networkInformation.getFirst() - 1);
             sync();
         }
     }
 
     @Override
-    public Pair<Integer, Integer> greate_getNetworkInfo() {
-        return greate_networkInformation;
+    public Pair<Integer, Integer> greate$getNetworkInfo() {
+        return greate$networkInformation;
     }
 }

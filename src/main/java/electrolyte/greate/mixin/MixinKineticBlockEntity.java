@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
 @Mixin(KineticBlockEntity.class)
 public abstract class MixinKineticBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, KineticBlockEntityAccessor {
 
-    @Shadow
+    @Shadow(remap = false)
     @Nullable
     public Long network;
 
@@ -31,51 +31,51 @@ public abstract class MixinKineticBlockEntity extends SmartBlockEntity implement
         super(type, pos, state);
     }
 
-    @Unique private int greate_waterWheelCount = 0;
-    @Unique private int greate_largeWaterWheelCount = 0;
+    @Unique private int greate$waterWheelCount = 0;
+    @Unique private int greate$largeWaterWheelCount = 0;
 
 
     @Unique
     @Override
-    public int greate_getLargeWaterWheelCount() {
-        return greate_largeWaterWheelCount;
+    public int greate$getLargeWaterWheelCount() {
+        return greate$largeWaterWheelCount;
     }
 
     @Unique
     @Override
-    public int greate_getWaterWheelCount() {
-        return greate_waterWheelCount;
+    public int greate$getWaterWheelCount() {
+        return greate$waterWheelCount;
     }
 
     @Unique
     @Override
-    public void greate_setLargeWaterWheelCount(int count) {
-        this.greate_largeWaterWheelCount = count;
+    public void greate$setLargeWaterWheelCount(int count) {
+        this.greate$largeWaterWheelCount = count;
         this.sendData();
     }
 
     @Unique
     @Override
-    public void greate_setWaterWheelCount(int count) {
-        this.greate_waterWheelCount = count;
+    public void greate$setWaterWheelCount(int count) {
+        this.greate$waterWheelCount = count;
         this.sendData();
     }
 
-    @Inject(method = "read", at = @At(value = "INVOKE", target = "Lnet/minecraft/nbt/CompoundTag;getCompound(Ljava/lang/String;)Lnet/minecraft/nbt/CompoundTag;", ordinal = 2), remap = false)
-    private void great_read(CompoundTag compound, boolean clientPacket, CallbackInfo ci) {
+    @Inject(method = "read", at = @At(value = "INVOKE", target = "Lnet/minecraft/nbt/CompoundTag;getCompound(Ljava/lang/String;)Lnet/minecraft/nbt/CompoundTag;", ordinal = 2, remap = true), remap = false)
+    private void greate$read(CompoundTag compound, boolean clientPacket, CallbackInfo ci) {
         CompoundTag networkTag = compound.getCompound("Network");
-        this.greate_largeWaterWheelCount = networkTag.getInt("LargeWaterWheelCount");
-        this.greate_waterWheelCount = networkTag.getInt("WaterWheelCount");
+        this.greate$largeWaterWheelCount = networkTag.getInt("LargeWaterWheelCount");
+        this.greate$waterWheelCount = networkTag.getInt("WaterWheelCount");
         if(((KineticBlockEntity) (Object) this) instanceof WaterWheelBlockEntity &&
-                (this.greate_largeWaterWheelCount > WaterWheelBreaker.getMaxLargeWaterWheelLimit() ||
-                        this.greate_waterWheelCount > WaterWheelBreaker.getMaxWaterWheelLimit())) {
+                (this.greate$largeWaterWheelCount > WaterWheelBreaker.getMaxLargeWaterWheelLimit() ||
+                        this.greate$waterWheelCount > WaterWheelBreaker.getMaxWaterWheelLimit())) {
             WaterWheelBreaker.WHEELS_TO_BREAK.put(networkTag.getLong("Id"), this.getBlockPos());
         }
     }
 
-    @Inject(method = "write", at = @At(value = "INVOKE", target = "Lnet/minecraft/nbt/CompoundTag;put(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;", ordinal = 2), remap = false)
-    private void greate_write(CompoundTag compound, boolean clientPacket, CallbackInfo ci, @Local(name = "networkTag") CompoundTag networkTag) {
-        networkTag.putInt("WaterWheelCount", this.greate_waterWheelCount);
-        networkTag.putInt("LargeWaterWheelCount", this.greate_largeWaterWheelCount);
+    @Inject(method = "write", at = @At(value = "INVOKE", target = "Lnet/minecraft/nbt/CompoundTag;put(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;", ordinal = 2, remap = true), remap = false)
+    private void greate$write(CompoundTag compound, boolean clientPacket, CallbackInfo ci, @Local(name = "networkTag") CompoundTag networkTag) {
+        networkTag.putInt("WaterWheelCount", this.greate$waterWheelCount);
+        networkTag.putInt("LargeWaterWheelCount", this.greate$largeWaterWheelCount);
     }
 }

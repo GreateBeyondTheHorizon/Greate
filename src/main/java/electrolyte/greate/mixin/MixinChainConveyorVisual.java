@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class MixinChainConveyorVisual {
 
     @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Ldev/engine_room/flywheel/lib/model/Models;partial(Ldev/engine_room/flywheel/lib/model/baked/PartialModel;)Ldev/engine_room/flywheel/api/model/Model;"), remap = false)
-    private static Model greate_init(PartialModel partial, Operation<Model> original, @Local(argsOnly = true) ChainConveyorBlockEntity chainConveyorBlockEntity) {
+    private static Model greate$init(PartialModel partial, Operation<Model> original, @Local(argsOnly = true) ChainConveyorBlockEntity chainConveyorBlockEntity) {
         if(chainConveyorBlockEntity instanceof TieredChainConveyorBlockEntity tccbe) {
             return Models.partial(GreateModelUtils.getPartialModel(tccbe.getBlockState().getBlock(), "/chain_conveyor_shaft"));
         }
