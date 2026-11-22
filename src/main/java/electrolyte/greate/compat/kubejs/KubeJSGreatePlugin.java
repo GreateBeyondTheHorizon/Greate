@@ -33,6 +33,7 @@ import electrolyte.greate.content.processing.recipe.TieredProcessingRecipeBuilde
 import electrolyte.greate.content.processing.recipe.TieredProcessingRecipeBuilder.TieredProcessingRecipeFactory;
 import electrolyte.greate.content.processing.recipe.TieredProcessingRecipeSerializer;
 import electrolyte.greate.foundation.data.recipe.GreateCraftingComponents;
+import electrolyte.greate.registry.GreateMaterials;
 import electrolyte.greate.registry.ModRecipeTypes;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
@@ -74,6 +75,7 @@ public class KubeJSGreatePlugin extends KubeJSPlugin {
     @Override
     public void registerBindings(BindingsEvent event) {
         event.add("GreateValues", GreateValues.class);
+        event.add("GreateMaterials", GreateMaterials.class);
         event.add("GreateCraftingComponents", GreateCraftingComponents.class);
         event.add("GreateMaterialFlags", GreateMaterialFlags.class);
         event.add("GreatePropertyKeys", GreatePropertyKeys.class);
